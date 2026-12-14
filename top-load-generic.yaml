@@ -1,0 +1,12 @@
+type: custom:live-top-load-washer-card
+name: Top-Load Washer
+entity: sensor.top_load_washer_status
+remaining_entity: sensor.top_load_washer_remaining_minutes
+door_entity: binary_sensor.top_load_washer_lid
+logo: LG
+style: realistic
+color: "#c5c9ce"
+state_map:
+  "Main Wash": wash
+  "Final Spin": spin
+  "End": done

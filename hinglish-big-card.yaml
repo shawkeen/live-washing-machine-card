@@ -1,0 +1,16 @@
+type: custom:live-washing-machine-card
+entity: sensor.washer_job_state
+remaining_entity: sensor.washer_completion_time
+door_entity: binary_sensor.washer_door
+name: Washing Machine
+layout: full
+style: realistic
+progress_ring: true
+labels:
+  wash: Kapde dhul rahe hain
+  rinse: Rinse ho raha hai
+  spin: Spin ho raha hai
+  done: Ho gaya
+  clean: Kapde saaf hain ✨
+  waiting: Kapde nikalo
+  unload: Badbu se bachne ke liye kapde nikal lo

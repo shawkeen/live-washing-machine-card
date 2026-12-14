@@ -1,0 +1,7 @@
+# Any non-smart washer on a power-monitoring smart plug
+type: custom:live-washing-machine-card
+name: Washer
+power_entity: sensor.washer_plug_power
+power_threshold: 5
+power_off_delay: 180
+remind_after: 30

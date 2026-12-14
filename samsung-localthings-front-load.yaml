@@ -1,0 +1,16 @@
+# Samsung front-loader (e.g. WW12DG5B24ABTL) via LocalThings / SmartThings-style entities.
+# ⚠️ Replace every entity_id with yours (Developer Tools → States → search "washer").
+type: custom:live-washing-machine-card
+name: Smart Washing Machine
+entity: sensor.washer_job_state
+machine_state_entity: sensor.washer_machine_state
+remaining_entity: sensor.washer_completion_time
+power_entity: sensor.washer_power
+door_entity: binary_sensor.washer_door
+program_entity: sensor.washer_program
+temperature_entity: sensor.washer_water_temperature
+spin_entity: sensor.washer_spin_level
+error_entity: sensor.washer_error
+logo: SAMSUNG
+style: semi
+color: "#eef0f3"

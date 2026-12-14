@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Washing Machine Card – Demo</title>
+<style>
+:root{--bg:#eef1f5;--panel:#fff;--txt:#1d232b;--mut:#66707c;--bd:#dde2e8;--btn:#f3f5f8;
+  --card-background-color:#fff;--primary-text-color:#1d232b;--secondary-text-color:#6b7480;--divider-color:rgba(0,0,0,.08)}
+body.dark{--bg:#111418;--panel:#1a1f25;--txt:#e7ecf1;--mut:#9aa5b1;--bd:#2c343d;--btn:#232a32;
+  --card-background-color:#1c2026;--primary-text-color:#e7ecf1;--secondary-text-color:#9aa5b1;--divider-color:rgba(255,255,255,.08)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+header{padding:18px 20px 4px}
+header h1{font-size:20px;margin:0}
+header p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.wrap{display:grid;grid-template-columns:minmax(300px,1fr) minmax(280px,380px);gap:20px;padding:14px 20px 30px;align-items:start}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}}
+h2{font-size:14px;margin:18px 0 8px;color:var(--mut);font-weight:600}
+h2:first-child{margin-top:0}
+.cards{display:grid;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+#big{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;align-items:start}
+.ctl{background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.ctl h3{font-size:14px;margin:0 0 8px}
+label{display:block;font-size:13px;margin:7px 0}
+label.inline{display:flex;align-items:center;gap:8px}
+select,input[type=text],textarea{width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--btn);color:var(--txt);font-size:13px;margin-top:3px;font-family:inherit}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;min-height:220px;resize:vertical}
+input[type=range]{width:100%}
+.out{float:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+button{padding:6px 11px;border-radius:8px;border:1px solid var(--bd);background:var(--btn);color:var(--txt);font-size:13px;cursor:pointer}
+button.primary{background:#1f8f62;color:#fff;border-color:#1f8f62}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2f80ed;outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:420px){.g2{grid-template-columns:1fr}}
+.hint{font-size:12px;color:var(--mut);margin:4px 0}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;align-items:center}
+.sw button{width:26px;height:26px;border-radius:50%;padding:0;border:2px solid var(--bd)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Live Washing Machine Card: demo</h1>
+  <p>These are the real card files fed with a simulated Home Assistant state. Everything you change here works the same way in HA.</p>
+</header>
+<div class="wrap">
+  <main>
+    <h2>Your cards (compact)</h2>
+    <div class="cards" id="main-cards"></div>
+    <h2>Styles: realistic · semi · flat</h2>
+    <div class="grid3" id="styles"></div>
+    <h2>Colours &amp; logo (top-load)</h2>
+    <div class="grid3" id="colours"></div>
+    <h2>Full layout (layout: full)</h2>
+    <div class="grid3" id="big"></div>
+  </main>
+  <aside>
+    <section class="ctl">
+      <h3>1 · Simulated machine</h3>
+      <div class="btns">
+        <button type="button" class="primary" id="b-auto">▶ Run full cycle (fast)</button>
+        <button type="button" id="b-stopauto">■ Stop</button>
+      </div>
+      <p class="hint" id="auto-info">Manual mode: choose a phase below.</p>
+      <label>Phase
+        <select id="s-phase">
+          <option value="none">Idle</option><option value="delayWash">Delayed start</option><option value="weightSensing">Weighing</option>
+          <option value="fill">Filling</option><option value="soak">Soaking</option><option value="wash" selected>Washing</option>
+          <option value="rinse">Rinsing</option><option value="drain">Draining</option><option value="spin">Spinning</option>
+          <option value="drying">Drying</option><option value="finish">Finished</option>
+        </select>
+      </label>
+      <div class="g2">
+        <label>Program
+          <select id="s-program"><option>Cotton</option><option>Quick Wash</option><option>Delicates</option><option>Bedding</option><option>Rinse + Spin</option><option>Drum Clean</option></select>
+        </label>
+        <label>Connection
+          <select id="s-online"><option value="online">Online</option><option value="unknown">Reconnecting</option><option value="unavailable">Offline</option></select>
+        </label>
+        <label>Error
+          <select id="s-error"><option value="none">None</option><option value="4C">4C water supply</option><option value="5C">5C drain</option><option value="UB">UB unbalanced</option></select>
+        </label>
+        <label>Temperature
+          <select id="s-temp"><option value="20">Cold</option><option value="40" selected>40 °C</option><option value="60">60 °C</option></select>
+        </label>
+      </div>
+      <label>Remaining <span class="out" id="o-rem"></span><input type="range" id="s-rem" min="0" max="240" value="150"></label>
+      <label>Power <span class="out" id="o-pw"></span><input type="range" id="s-pw" min="0" max="2200" step="10" value="500"></label>
+      <label>Spin speed <span class="out" id="o-spin"></span><input type="range" id="s-spin" min="0" max="1400" step="100" value="0"></label>
+      <div class="g2">
+        <label class="inline"><input type="checkbox" id="s-door"> Door / lid open</label>
+        <label class="inline"><input type="checkbox" id="s-pause"> Paused</label>
+      </div>
+    </section>
+    <section class="ctl">
+      <h3>2 · Look &amp; animation ("Your cards")</h3>
+      <div class="g2">
+        <label>Style <select id="c-style"><option value="realistic">Realistic</option><option value="semi" selected>Semi-realistic</option><option value="flat">Flat</option></select></label>
+        <label>Page theme <select id="c-theme"><option value="dark" selected>Dark</option><option value="light">Light</option></select></label>
+        <label>Load <select id="c-load"><option value="small">Small</option><option value="half" selected>Half</option><option value="full">Full</option></select></label>
+        <label>Quality <select id="c-quality"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+        <label>Layout <select id="c-layout"><option value="compact" selected>Compact</option><option value="full">Full</option></select></label>
+        <label>Reduce motion <select id="c-reduce"><option value="auto">Follow device</option><option value="on">On</option><option value="off">Off</option></select></label>
+      </div>
+      <label>Body colour</label>
+      <div class="sw" id="sw">
+        <button type="button" data-c="#eef0f3" style="background:#eef0f3" aria-label="White"></button>
+        <button type="button" data-c="#c5c9ce" style="background:#c5c9ce" aria-label="Silver"></button>
+        <button type="button" data-c="#3a3f46" style="background:#3a3f46" aria-label="Graphite"></button>
+        <button type="button" data-c="#24344f" style="background:#24344f" aria-label="Navy"></button>
+        <button type="button" data-c="#bfe2d4" style="background:#bfe2d4" aria-label="Mint"></button>
+        <input type="color" id="c-color" value="#eef0f3" aria-label="Custom body colour">
+      </div>
+      <div class="g2">
+        <label>Accent <input type="color" id="c-accent" value="#4f9cf9"></label>
+        <label>Logo text <input type="text" id="c-logo" value="SAMSUNG" maxlength="14"></label>
+        <label>Machine size <span class="out" id="o-size"></span><input type="range" id="c-size" min="80" max="300" step="10" value="140"></label>
+        <label>Animation speed <span class="out" id="o-speed"></span><input type="range" id="c-speed" min="0.25" max="2" step="0.05" value="1"></label>
+      </div>
+      <div class="g2">
+        <label class="inline"><input type="checkbox" id="c-ring" checked> Progress ring</label>
+        <label>Shake <span class="out" id="o-shake"></span><input type="range" id="c-shake" min="0" max="3" step="0.1" value="1"></label>
+        <label class="inline"><input type="checkbox" id="c-chip" checked> Chip</label>
+      </div>
+    </section>
+    <section class="ctl">
+      <h3>3 · YAML for the front-load card</h3>
+      <p class="hint">Copy this into a Manual card in Home Assistant and change the entity IDs to yours.</p>
+      <textarea id="yaml" readonly aria-label="Generated YAML"></textarea>
+      <div class="btns"><button type="button" id="b-copy">Copy YAML</button><span class="hint" id="copied" aria-live="polite"></span></div>
+    </section>
+  </aside>
+</div>
+
+<script src="../dist/live-washing-machine-card.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+
+/* ---------- simulated state (what Home Assistant would report) ---------- */
+const sim = { phase:'wash', program:'Cotton', online:'online', error:'none', temp:40, rem:150, power:500, spin:0, door:false, paused:false };
+// generic labels for the top-load entity (to show non-Samsung mapping works too)
+const GENERIC = { none:'Idle', delayWash:'Delayed', weightSensing:'Weighing', fill:'Filling', soak:'Soaking', wash:'Washing', rinse:'Rinsing', drain:'Draining', spin:'Spinning', drying:'Drying', finish:'Finished' };
+
+function so(id, state, attrs) { return { entity_id:id, state:String(state), attributes:attrs || {}, last_changed:String(Date.now()) }; }
+let hassVer = 0;
+function makeHass() {
+  hassVer++;
+  const on = sim.online, live = (v) => on === 'online' ? v : on;
+  const end = new Date(Date.now() + sim.rem * 60000).toISOString();
+  const st = {};
+  const add = (o) => { st[o.entity_id] = o; };
+  // front: Samsung / SmartThings-style raw values
+  add(so('sensor.washer_job_state', live(sim.phase), { friendly_name:'Smart Washing Machine' }));
+  add(so('sensor.washer_machine_state', live(sim.paused ? 'pause' : (['none','finish'].includes(sim.phase) ? 'stop' : 'run'))));
+  add(so('sensor.washer_completion_time', live(end), { device_class:'timestamp' }));
+  add(so('sensor.washer_power', live(sim.power), { unit_of_measurement:'W' }));
+  add(so('binary_sensor.washer_door', live(sim.door ? 'on' : 'off')));
+  add(so('sensor.washer_program', live(sim.program)));
+  add(so('sensor.washer_temperature', live(sim.temp), { unit_of_measurement:'°C' }));
+  add(so('sensor.washer_spin', live(sim.spin), { unit_of_measurement:'rpm' }));
+  add(so('sensor.washer_error', live(sim.error)));
+  // top-load: generic text states + minutes remaining
+  add(so('sensor.top_washer_status', live(GENERIC[sim.phase]), { friendly_name:'Top-Load Washer' }));
+  add(so('sensor.top_washer_remaining', live(sim.rem), { unit_of_measurement:'min' }));
+  add(so('binary_sensor.top_washer_lid', live(sim.door ? 'open' : 'closed')));
+  return { states: st, callService(){}, ver: hassVer };
+}
+
+/* ---------- cards ---------- */
+const FRONT_BASE = {
+  entity:'sensor.washer_job_state', machine_state_entity:'sensor.washer_machine_state', remaining_entity:'sensor.washer_completion_time',
+  power_entity:'sensor.washer_power', door_entity:'binary_sensor.washer_door', program_entity:'sensor.washer_program',
+  temperature_entity:'sensor.washer_temperature', spin_entity:'sensor.washer_spin', error_entity:'sensor.washer_error'
+};
+const TOP_BASE = {
+  entity:'sensor.top_washer_status', name:'Top-Load Washer', remaining_entity:'sensor.top_washer_remaining', power_entity:'sensor.washer_power',
+  door_entity:'binary_sensor.top_washer_lid', program_entity:'sensor.washer_program', error_entity:'sensor.washer_error'
+};
+const look = { layout:'compact', style:'semi', color:'#eef0f3', accent_color:'#4f9cf9', logo:'SAMSUNG', load:'half', quality:'medium', reduce_motion:'auto', machine_size:140, animation_speed:1, progress_ring:true, shake:1, show_chip:true };
+const cards = [];
+function addCard(parent, tag, cfg, id, isMain) {
+  const el = document.createElement(tag);
+  if (id) el.id = id;
+  el.setConfig(cfg);
+  $(parent).appendChild(el);
+  cards.push({ el, cfg, isMain, tag });
+  return el;
+}
+addCard('main-cards', 'live-washing-machine-card', { ...FRONT_BASE, ...look }, 'card-front', true);
+addCard('main-cards', 'live-top-load-washer-card', { ...TOP_BASE, ...look, logo:'LG' }, 'card-top', true);
+[['realistic','Realistic'],['semi','Semi-realistic'],['flat','Flat']].forEach(([s, n], i) =>
+  addCard('styles', 'live-washing-machine-card', { ...FRONT_BASE, name:n, style:s, logo:'SAMSUNG', color:['#c5c9ce','#eef0f3','#3a3f46'][i] }, 'card-style-' + s));
+[['#24344f','Navy','LG'],['#bfe2d4','Mint','IFB'],['#e9d6c3','Beige','WHIRLPOOL']].forEach(([c, n, l]) =>
+  addCard('colours', 'live-top-load-washer-card', { ...TOP_BASE, name:n + ' top-load', color:c, logo:l, style:'semi' }, 'card-col-' + n.toLowerCase()));
+addCard('big', 'live-washing-machine-card', { ...FRONT_BASE, name:'Front-load', layout:'full', style:'realistic', logo:'SAMSUNG', quality:'high' }, 'card-big-front');
+addCard('big', 'live-top-load-washer-card', { ...TOP_BASE, name:'Top-load', layout:'full', style:'realistic', logo:'LG', quality:'high' }, 'card-big-top');
+
+function pushHass() { const h = makeHass(); cards.forEach((c) => { c.el.hass = h; }); }
+function applyLook() {
+  cards.filter((c) => c.isMain).forEach((c) => { c.cfg = { ...c.cfg, ...look }; if (c.tag === 'live-top-load-washer-card') c.cfg.logo = look.logo ? 'LG' : ''; c.el.setConfig(c.cfg); });
+  renderYaml();
+}
+
+/* ---------- auto cycle (fast-forward) ---------- */
+const CYCLE = [ // [phase, seconds in demo, power W, minutes left at phase start, spin rpm]
+  ['weightSensing', 4, 12, 150, 0], ['fill', 7, 8, 148, 0], ['wash', 18, 1950, 140, 0], ['drain', 4, 40, 90, 0], ['spin', 6, 300, 86, 800],
+  ['fill', 5, 8, 80, 0], ['rinse', 12, 160, 76, 0], ['drain', 4, 40, 40, 0], ['spin', 14, 450, 30, 1400], ['finish', 10, 1, 0, 0]
+];
+let auto = null;
+function startAuto() {
+  stopAuto();
+  sim.door = false; $('s-door').checked = false; sim.paused = false; $('s-pause').checked = false; sim.error = 'none'; $('s-error').value = 'none';
+  auto = { i: 0, t: 0, last: performance.now() };
+  auto.timer = setInterval(() => {
+    const now = performance.now(), dt = (now - auto.last) / 1000; auto.last = now;
+    if (sim.paused || sim.error !== 'none' || sim.online !== 'online') { pushHass(); return; }
+    auto.t += dt;
+    let seg = CYCLE[auto.i];
+    if (auto.t > seg[1]) { auto.t = 0; auto.i++; if (auto.i >= CYCLE.length) { stopAuto(); return; } seg = CYCLE[auto.i]; }
+    const next = CYCLE[auto.i + 1];
+    const f = auto.t / seg[1];
+    sim.phase = seg[0]; sim.power = seg[2]; sim.spin = seg[4];
+    sim.rem = next ? Math.round(seg[3] + (next[3] - seg[3]) * f) : 0;
+    if (seg[0] === 'finish' && auto.t > 3) { sim.door = true; }
+    $('s-phase').value = sim.phase; $('auto-info').textContent = `Auto cycle: ${GENERIC[sim.phase]} (${auto.i + 1}/${CYCLE.length})`;
+    syncOut(); pushHass();
+  }, 250);
+}
+function stopAuto() { if (auto && auto.timer) clearInterval(auto.timer); auto = null; $('auto-info').textContent = 'Manual mode: choose a phase below.'; }
+$('b-auto').addEventListener('click', startAuto);
+$('b-stopauto').addEventListener('click', () => { stopAuto(); sim.phase = 'none'; sim.power = 0; $('s-phase').value = 'none'; pushHass(); });
+
+/* ---------- controls ---------- */
+const POWER_FOR = { none:0, delayWash:1, weightSensing:12, fill:8, soak:60, wash:500, rinse:160, drain:40, spin:450, drying:900, finish:1 };
+function syncOut() {
+  $('o-rem').textContent = `${Math.floor(sim.rem/60)}h ${sim.rem%60}m`; $('s-rem').value = sim.rem;
+  $('o-pw').textContent = `${sim.power} W`; $('s-pw').value = sim.power;
+  $('o-spin').textContent = sim.spin ? `${sim.spin} rpm` : 'program default'; $('s-spin').value = sim.spin;
+  $('o-size').textContent = `${look.machine_size}px`; $('o-shake').textContent = `×${look.shake}`; $('o-speed').textContent = `×${look.animation_speed}`;
+}
+$('s-phase').addEventListener('change', (e) => { stopAuto(); sim.phase = e.target.value; sim.power = POWER_FOR[sim.phase] ?? 0; if (sim.phase === 'finish') sim.rem = 0; syncOut(); pushHass(); });
+$('s-program').addEventListener('change', (e) => { sim.program = e.target.value; pushHass(); });
+$('s-online').addEventListener('change', (e) => { sim.online = e.target.value; pushHass(); });
+$('s-error').addEventListener('change', (e) => { sim.error = e.target.value; pushHass(); });
+$('s-temp').addEventListener('change', (e) => { sim.temp = Math.max(0, Math.min(95, +e.target.value || 20)); pushHass(); });
+$('s-rem').addEventListener('input', (e) => { sim.rem = Math.max(0, Math.min(240, Math.round(+e.target.value || 0))); syncOut(); pushHass(); });
+$('s-pw').addEventListener('input', (e) => { sim.power = Math.max(0, Math.min(2200, Math.round(+e.target.value || 0))); syncOut(); pushHass(); });
+$('s-spin').addEventListener('input', (e) => { sim.spin = Math.max(0, Math.min(1400, Math.round(+e.target.value || 0))); syncOut(); pushHass(); });
+$('s-door').addEventListener('change', (e) => { sim.door = e.target.checked; pushHass(); });
+$('s-pause').addEventListener('change', (e) => { sim.paused = e.target.checked; pushHass(); });
+
+$('c-style').addEventListener('change', (e) => { look.style = e.target.value; applyLook(); });
+$('c-theme').addEventListener('change', (e) => { document.body.classList.toggle('dark', e.target.value === 'dark'); });
+$('c-load').addEventListener('change', (e) => { look.load = e.target.value; applyLook(); });
+$('c-quality').addEventListener('change', (e) => { look.quality = e.target.value; applyLook(); });
+$('c-layout').addEventListener('change', (e) => { look.layout = e.target.value === 'full' ? 'full' : 'compact'; applyLook(); });
+$('c-shake').addEventListener('input', (e) => { look.shake = Math.max(0, Math.min(3, +e.target.value || 0)); syncOut(); applyLook(); });
+$('c-reduce').addEventListener('change', (e) => { look.reduce_motion = e.target.value; applyLook(); });
+document.querySelectorAll('#sw button').forEach((b) => b.addEventListener('click', () => { look.color = b.dataset.c; $('c-color').value = b.dataset.c; applyLook(); }));
+$('c-color').addEventListener('input', (e) => { look.color = e.target.value; applyLook(); });
+$('c-accent').addEventListener('input', (e) => { look.accent_color = e.target.value; applyLook(); });
+$('c-logo').addEventListener('input', (e) => { look.logo = e.target.value.slice(0, 14); applyLook(); });
+$('c-size').addEventListener('input', (e) => { look.machine_size = Math.max(80, Math.min(300, +e.target.value || 140)); syncOut(); applyLook(); });
+$('c-speed').addEventListener('input', (e) => { look.animation_speed = Math.max(0.25, Math.min(2, +e.target.value || 1)); syncOut(); applyLook(); });
+$('c-ring').addEventListener('change', (e) => { look.progress_ring = e.target.checked; applyLook(); });
+$('c-chip').addEventListener('change', (e) => { look.show_chip = e.target.checked; applyLook(); });
+
+function renderYaml() {
+  const cfg = { type:'custom:live-washing-machine-card', ...FRONT_BASE, name:'Smart Washing Machine', ...look };
+  const lines = Object.entries(cfg).map(([k, v]) => `${k}: ${typeof v === 'string' && /^[#\s]|:\s/.test(v) ? JSON.stringify(v) : (typeof v === 'string' && v.startsWith('#') ? `"${v}"` : v)}`);
+  $('yaml').value = lines.join('\n');
+}
+$('b-copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('yaml').value); $('copied').textContent = 'Copied ✓'; }
+  catch { $('yaml').select(); $('copied').textContent = 'Press Ctrl+C to copy'; }
+  setTimeout(() => { $('copied').textContent = ''; }, 2500);
+});
+
+document.body.classList.add('dark');
+syncOut(); renderYaml(); pushHass();
+setInterval(pushHass, 1000);
+window.LWMDemo = { sim, look, pushHass, applyLook, startAuto, stopAuto, cards };
+})();
+</script>
+</body>
+</html>

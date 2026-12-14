@@ -1,0 +1,6 @@
+{
+  "name": "Live Washing Machine Card",
+  "filename": "live-washing-machine-card.js",
+  "render_readme": true,
+  "homeassistant": "2024.8.0"
+}
